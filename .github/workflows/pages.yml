@@ -23,19 +23,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Préparer le site
-        run: |
-          mkdir -p _site
-          cp index.html _site/
-          cp -r img css js _site/
-          # Numéro de version = commit : force le navigateur à recharger le CSS et le JS
-          sed -i "s/?v=dev/?v=${GITHUB_SHA::7}/g" _site/index.html
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Tests
+        run: npm test
+
+      # Vite ajoute une empreinte aux noms des fichiers (index-abc123.js) :
+      # le navigateur recharge automatiquement le CSS, le JS et les images modifiés.
+      - name: Construire le site
+        run: npm run build
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
 
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -77,7 +77,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .hero::before {
     content: ""; position: absolute; inset: 0;
-    background: url('../img/voiture4.png') center 40% / cover no-repeat;
+    background: url('../assets/img/voiture4.png') center 40% / cover no-repeat;
     opacity: 0.35;
 }
 .hero::after {
